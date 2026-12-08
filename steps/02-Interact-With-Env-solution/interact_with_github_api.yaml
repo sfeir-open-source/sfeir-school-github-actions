@@ -4,25 +4,32 @@ on:
 
 jobs:
   create-issue:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       issues: write
     runs-on: ubuntu-latest
     steps:
       - id: short_sha
         run: |          
-          echo "sha_short=${GITHUB_SHA::7}" >> $GITHUB_OUTPUT
+          echo "sha_short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      # Alternative: replace the step above with GITHUB_ENV instead of an output.
       # - id: short_sha
       #   run: |
-      #     echo "GITHUB_SHA=${GITHUB_SHA::7}" >> $GITHUB_ENV 
-            # USE {{env.GITHUB_SHA}} in next step
+      #     echo "SHA_SHORT=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+      # In the API step below, replace the SHORT_SHA mapping with:
+      #   SHORT_SHA: ${{ env.SHA_SHORT }}
+      # Use a custom variable: GITHUB_SHA cannot be overwritten.
       - name: Create issue using REST API
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHORT_SHA: ${{ steps.short_sha.outputs.sha_short }}
         run: |
+          jq -n --arg title "Automated issue for commit: $SHORT_SHA" \
+            --arg body "Created by workflow $GITHUB_WORKFLOW for commit $SHORT_SHA." \
+            '{title: $title, body: $body}' > issue.json
           curl --request POST \
-          --url https://api.github.com/repos/${{ github.repository }}/issues \
-          --header 'authorization: Bearer ${{ secrets.GITHUB_TOKEN }}' \
+          --url "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/issues" \
+          --header "authorization: Bearer $GH_TOKEN" \
           --header 'content-type: application/json' \
-          --data '{
-            "title": "Automated issue for commit: ${{ steps.short_sha.outputs.sha_short }}",
-            "body": "This issue was automatically created by the GitHub Action workflow **${{ github.workflow }}**. \n\n The commit hash was: _${{ steps.short_sha.outputs.sha_short }}_."
-            }' \
+          --data @issue.json \
           --fail

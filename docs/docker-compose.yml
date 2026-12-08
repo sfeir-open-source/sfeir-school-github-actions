@@ -1,10 +1,9 @@
-version: "3"
 services:
   npx:
-    image: node:12.18
-    command: npx serve
+    image: node:24-bookworm-slim
+    command: npx --yes serve@14.2.4 --listen tcp://0.0.0.0:5000
     volumes:
     - .:/sources
     working_dir: /sources
     ports:
-    - 5000:5000
+    - 127.0.0.1:5000:5000

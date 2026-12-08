@@ -6,25 +6,26 @@ jobs:
   run-npm-install:
     strategy:
       matrix:
-        version: [20, lts/*]
+        version: ['22', 'lts/*']
         os: [ubuntu-latest, ubuntu-22.04]
         include:
           - os: ubuntu-latest
-            version: 18
+            version: '24'
     runs-on: ${{ matrix.os }}
     steps:
         - name: checkout
-          uses: actions/checkout@v6
+          uses: actions/checkout@v7
         - name : setup node
-          uses: actions/setup-node@v6
+          id: node
+          uses: actions/setup-node@v7
           with:
             node-version: ${{ matrix.version }}
-        - uses: actions/cache@v5
+        - uses: actions/cache@v6
           with:
             path: ./node_modules
-            key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+            key: ${{ runner.os }}-${{ runner.arch }}-${{ matrix.os }}-node-${{ steps.node.outputs.node-version }}-${{ hashFiles('**/package-lock.json') }}
             restore-keys: |
-              ${{ runner.os }}-node-
+              ${{ runner.os }}-${{ runner.arch }}-${{ matrix.os }}-node-${{ steps.node.outputs.node-version }}-
         - name: run install
           shell: bash
           run: |
@@ -34,25 +35,30 @@ jobs:
     needs: run-npm-install
     strategy:
       matrix:
-        version: [20, lts/*]
+        version: ['22', 'lts/*']
         os: [ubuntu-latest, ubuntu-22.04]
         include:
           - os: ubuntu-latest
-            version: 18
+            version: '24'
     runs-on: ${{ matrix.os }}
     steps:
         - name: checkout
-          uses: actions/checkout@v6
+          uses: actions/checkout@v7
         - name : setup node
-          uses: actions/setup-node@v6
+          id: node
+          uses: actions/setup-node@v7
           with:
             node-version: ${{ matrix.version }}
-        - uses: actions/cache@v5
+        - uses: actions/cache@v6
+          id: cache
           with:
             path: ./node_modules
-            key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+            key: ${{ runner.os }}-${{ runner.arch }}-${{ matrix.os }}-node-${{ steps.node.outputs.node-version }}-${{ hashFiles('**/package-lock.json') }}
             restore-keys: |
-              ${{ runner.os }}-node-
+              ${{ runner.os }}-${{ runner.arch }}-${{ matrix.os }}-node-${{ steps.node.outputs.node-version }}-
+        - name: Install dependencies on cache miss
+          if: steps.cache.outputs.cache-hit != 'true'
+          run: npm install
         - name: run test
           shell: bash
           run: |

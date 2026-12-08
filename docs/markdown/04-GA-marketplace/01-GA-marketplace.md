@@ -20,14 +20,14 @@ Demo direct sur la marketplace
 
 ```yaml[]
 steps:
-  # Reference a specific commit
+  # Historical SHA to illustrate immutable pinning; choose a current trusted release SHA
   - uses: actions/checkout@a81bbbf8298c0fa03ea29cdc473d45769f953675
     
   # Reference a specific version
-  - uses: actions/checkout@v6.0.2
+  - uses: actions/checkout@v7.0.1
 
   # Reference the major version of a release
-  - uses: actions/checkout@v6
+  - uses: actions/checkout@v7
     
   # Reference a branch
   - uses: actions/checkout@main
@@ -54,9 +54,9 @@ steps:
 ```yaml[]
 - name : setup node
   id: my-id
-  uses: actions/setup-node@v6
+  uses: actions/setup-node@v7
   with:
-    node-version: '20'
+    node-version: '24'
 - name: run test
   shell: bash
   run: |
@@ -103,7 +103,7 @@ Notes:
 Notes:
 Opportunistic - sensitive information is accidentally output to the log and an attacker finds it and uses it
 Intentional - an attacker is able to insert a program into your workflow that steals credentials and sends them to the attacker
-Use SHA-1 instead of version
+Pin trusted actions to a full commit SHA; keep pins updated with Dependabot.
 
 
 ##==##
@@ -111,7 +111,7 @@ Use SHA-1 instead of version
 # Risk
 ## Example
 
-* Step of our GitHub Actions
+* Intentionally vulnerable example — do not copy into a real workflow
 
 ```yaml[]
 - run: |
@@ -128,10 +128,10 @@ Use SHA-1 instead of version
 
 ```yaml[]
 - env:
-    TITLE: ${{ github.event.pull_request.title }}
+    TITLE: ${{ github.event.issue.title }}
     DESCRIPTION: ${{github.event.issue.body}}
   run: |
-    echo "ISSUE TITLE: "$TITLE"
+    echo "ISSUE TITLE: $TITLE"
     echo "ISSUE DESCRIPTION: $DESCRIPTION"
 ```
 
@@ -144,7 +144,7 @@ ngrok to make a backdoor
 # Risk
 ## Example
 
-* Credential 
+* Historical runner credential example (paths and formats are not current contracts)
 
 ```yaml[]
 $ cat /home/runner/runners/2.287.1/.credentials

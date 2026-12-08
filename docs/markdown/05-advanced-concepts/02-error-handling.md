@@ -27,7 +27,7 @@ Notes:
 
 * `strategy.fail-fast`
 
-   cancel all in-progress and queued jobs.
+   Cancels sibling in-progress and queued matrix jobs when a non-optional matrix job fails.
 
 You can mix `fail-fast` and `continue-on-error`
   

@@ -2,7 +2,9 @@
 
 **Goal** : Make a reusable workflow
 
-## ⚠️ Prerequisite
+## Prerequisites
+
+* Continue in the template-based repository from Lab 1.
 
 * create a file `.github/workflows/ex4.yaml` on `main` branch with the following code
 
@@ -16,9 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
         - name: checkout
-          uses: actions/checkout@v6
+          uses: actions/checkout@v7
         - name : setup node
-          uses: actions/setup-node@v6
+          uses: actions/setup-node@v7
           with:
             node-version: 'lts/*'
         - name: run test
@@ -32,9 +34,9 @@ jobs:
 ## Make your workflow reusable and use it in the same repository
 
 * Use the [docs](https://docs.github.com/en/actions/using-workflows/reusing-workflows)
-* Add a input to specify node version with a default value `lts`
+* Add an input to specify the Node version with a default value `lts/*`.
 
 ## Bonus
 
 * Initialize a new repository with the exercise template
-* Create a new workflow using the reusable workflow from your first workflow 
+* Create a new workflow using the reusable workflow from your first repository.

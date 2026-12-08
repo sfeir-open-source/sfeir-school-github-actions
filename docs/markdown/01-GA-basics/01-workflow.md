@@ -11,7 +11,7 @@
 * Multiple workflows in repository
 * A **workflow** is composed of one or more **jobs**
 * A **job** is composed of one or more **steps**
-* Each job runs in its own virtual machine
+* Each GitHub-hosted job gets a fresh runner environment
 * Can be enforced
 
 Notes:

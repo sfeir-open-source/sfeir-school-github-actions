@@ -52,7 +52,7 @@ Notes:
 <br>
 <br>
 
-* Must match :
+* Recommended shell-portable naming :
   * alphanumeric characters ([a-z], [A-Z], [0-9]) 
   * underscores (_)
   * UPPER_CASE
@@ -139,12 +139,14 @@ jobs:
       runs-on: ubuntu-latest
       needs: job1
       steps:
-        - run: user/some-action@v1
+        - uses: user/some-action@v1
           with:
             url: ${{ needs.job1.outputs.url }}
 ```
 
 Notes:
+
+user/some-action is a placeholder for an action accepting a url input; this fragment demonstrates job outputs.
 
 
 ##==##

@@ -30,12 +30,17 @@ Notes:
 # Reusable Workflows
 ## Avoid duplication
 
-- 4 levels of nested workflows
-  - caller-workflow → called-workflow-1 → called-workflow-2 → called-workflow-3
-- Max 20 reusable workflows in a caller
+- Up to 10 workflow levels, including the initial caller
+  - caller-workflow → called-workflow-1 → ... → called-workflow-9
+- Max 50 unique reusable workflows in the complete call tree
 - env context not propagated
 - use variables to share between
 - Allow inputs and secrets sharing
+
+Notes:
+
+These limits increased in November 2025, before the February 2026 course update.
+Secrets must be passed to each directly called workflow; permissions cannot be elevated through the call chain.
 
 ##==##
 <!-- .slide: class="with-code"-->

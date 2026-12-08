@@ -43,7 +43,7 @@ Solution:
 - add required reviewer
 - disable bypass on protection rules
 
-- [deployement review](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/reviewing-deployments)
+- [deployment review](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/reviewing-deployments)
 
 Notes:
  

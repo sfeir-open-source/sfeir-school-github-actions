@@ -2,9 +2,12 @@
 
 Update the previous workflow to use the environment variable.
 
-**Goal** : Create a workflow which interact with github
+**Goal** : Create a workflow that interacts with GitHub
 
-## ⚠️ Prerequisite
+## Prerequisites
+
+* Continue in your template-based repository from Lab 1. Enable Issues in repository settings.
+* Use a branch in your own repository, not a fork: fork PRs normally have read-only credentials.
 
 * create a file `.github/workflows/ex3_switch_node_version.yaml` on `feat/myfeature` branch with the following code
 
@@ -18,9 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
         - name: checkout
-          uses: actions/checkout@v6
+          uses: actions/checkout@v7
         - name : setup node
-          uses: actions/setup-node@v6
+          uses: actions/setup-node@v7
           with:
             node-version: 'lts/*'
         - name: run test
@@ -34,13 +37,13 @@ jobs:
 
 ## Switch Node version
 
-* Specify a environnement variable NODE_VERSION=20
+* Specify an environment variable NODE_VERSION=22
 * Use this variable to setup node
 * Check node version with the command `node -v`
 
 ## Interact with Github API
 
-* Replace `.github/workflows/ex3_interact_with_github_api.yaml` on `feat/myfeature` branch with the following code
+* Create `.github/workflows/ex3_interact_with_github_api.yaml` on `feat/myfeature` with the following code
 
 ```yaml[]
 name: interact with Github API
@@ -54,9 +57,10 @@ jobs:
 ```
 
 * Add a step which create an issue with [Github API](https://docs.github.com/en/rest/issues/issues#create-an-issue) when workflow is triggered
-  * don't forget auth `--header 'authorization: Bearer <my-token>`
+  * Don't forget authentication: `--header 'authorization: Bearer <my-token>'`.
   * Reduce SHA on 7 characters with `${GITHUB_SHA::7}` in a step and use it as output in next step
   * Use the short-sha in the issue title
+  * Every new run may create an issue; close the practice issues afterwards.
 
 <details>
   <summary>Tips</summary>
@@ -81,4 +85,4 @@ jobs:
 
 ## Bonus
 
-* Generate a PAT (Personal access Token) and use it from secret for calling Github API
+* Generate a fine-grained PAT and store it as a secret for calling the GitHub API. Restrict it to the practice repository, grant only the needed permission, set an expiry and revoke it afterwards. Never print it.

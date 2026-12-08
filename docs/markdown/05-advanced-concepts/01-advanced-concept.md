@@ -44,7 +44,7 @@ jobs:
       uses: octo-org/action-name@main
     - name: My backup step
       if: failure() # Conditional Step
-      uses: actions/github-script@v7
+      run: echo "A previous step failed"
 ```
 
 Notes:
@@ -55,32 +55,34 @@ Thibauld
 <!-- .slide: class="with-code"-->
 # Workflow concurrency
 
-* Only one single job or workflow will run at a time.
+* Only one job or workflow per concurrency group runs at a time.
 
-* queued job or workflow
-* cancel oldest job or workflow
-* group must be unique
+* queued job or workflow (one pending by default)
+* newer arrivals replace the pending job or workflow
+* group must be unique per workflow / ref
 * fallback value for event trigger
 
 ```yaml[]
-  concurrency: ci-${{ github.ref }}
-
-  concurrency: 
-    group: ${{ github.head_ref || github.run_id }}
-    cancel-in-progress: true
-
-  concurrency: 
-    group: ${{ github.workflow }}-${{ github.ref }}
-    cancel-in-progress: true
-
+concurrency: ci-${{ github.ref }}
+---
+concurrency:
+  group: ${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+---
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 ```
 
 Notes:
 
-* default :  any in-progress job or run
-* ensure that only a single job or workflow using the same concurrency group will run at a time.
+* The three YAML documents are alternatives: choose one concurrency setting, do not repeat the same key in a workflow.
+* By default: one running and one pending run per group. Unrelated groups run independently.
+* cancel-in-progress: true also cancels the running job/workflow.
 * `||` fallback value
-* To only cancel in-progress runs of the same workflow, you can use the `github.workflow` property to build the concurrency group - eg PR same workflow
+* Include github.workflow to avoid cancelling another workflow on the same ref.
+* Optional since May 2026: queue: max allows up to 100 pending runs. Do not combine it with cancel-in-progress: true.
+https://github.blog/changelog/2026-05-07-github-actions-concurrency-groups-now-allow-larger-queues/
 
 Thibauld
 
@@ -91,7 +93,8 @@ Thibauld
 * `strategy.matrix` key
 * multiple jobs - multiple configurations 
 * run in parallel
-* maximum of 256 jobs per workflow run - `max-parallel: $n`
+* Maximum of 256 matrix combinations per workflow job
+* `max-parallel` limits how many matrix jobs run simultaneously
 
 Notes:
 
@@ -112,7 +115,7 @@ jobs:
     strategy:
       max-parallel: 2
       matrix:
-        version: [18, 20, 22]
+        version: ['22', '24', '26']
         os: [ubuntu-latest, windows-latest]
 ```
 
@@ -126,10 +129,10 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-22.04, ubuntu-24.04]
-        version: [18, 20, 22]
+        version: ['22', '24', '26']
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.version }}
 ```
@@ -153,18 +156,18 @@ jobs:
     strategy:
       max-parallel: 2
       matrix:
-        version: [18, 20, 22]
+        version: ['22', '24', '26']
         os: [ubuntu-latest, windows-latest]
 ```
 
 <br/>
 
-* {version: 18, os: ubuntu-latest}
-* {version: 18, os: windows-latest}
-* {version: 20, os: ubuntu-latest}
-* {version: 20, os: windows-latest}
-* {version: 22, os: ubuntu-latest}
-* {version: 22, os: windows-latest}
+* {version: '22', os: ubuntu-latest}
+* {version: '22', os: windows-latest}
+* {version: '24', os: ubuntu-latest}
+* {version: '24', os: windows-latest}
+* {version: '26', os: ubuntu-latest}
+* {version: '26', os: windows-latest}
 
 ##--##
 
@@ -176,10 +179,10 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-22.04, ubuntu-24.04]
-        version: [18, 20, 22]
+        version: ['22', '24', '26']
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.version }}
 ```
@@ -270,17 +273,17 @@ jobs:
     strategy:
       matrix:
         os: [windows-latest, ubuntu-latest]
-        node: [18, 20, 22]
+        node: ['22', '24', '26']
         include:
           - os: windows-latest
-            node: 22
-            npm: 10
+            node: '24'
+            npm: 11
         exclude:
           - os: ubuntu-latest
-            node: 22
+            node: '24'
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
       - if: ${{ matrix.npm }}
@@ -307,14 +310,17 @@ jobs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
       - id: set-matrix
-        run: echo "matrix={\"include\":[{\"os\":\"ubuntu\",\"node\":\"20\"},{\"os\":\"windows\",\"node\":\"24\"}]}" >> $GITHUB_OUTPUT
+        run: echo 'matrix={"include":[{"os":"ubuntu-latest","node":"22"},{"os":"windows-latest","node":"24"}]}' >> "$GITHUB_OUTPUT"
   job2:
     needs: job1
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix: ${{fromJSON(needs.job1.outputs.matrix)}}
     steps:
-      - run: build
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --version
 ```
 
 Notes:
@@ -332,4 +338,3 @@ Notes:
 ![center h-500](./assets/images/action_step_debug.png)
 
 Notes:
-

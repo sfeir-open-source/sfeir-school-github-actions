@@ -5,14 +5,14 @@
 
 * Additional content
 * Markdown format
-* Mermaid support
+* Tables, links and images
 * Dynamic 
 
 <br>
 <br>
 
 ```yaml
-echo "### Hello world! :rocket:" >> $GITHUB_STEP_SUMMARY
+- run: echo "### Hello world!" >> "$GITHUB_STEP_SUMMARY"
 ```
 
 ![mr-200 mt-100 ](./assets/images/Job-summary.png)
