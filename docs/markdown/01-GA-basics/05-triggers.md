@@ -13,7 +13,7 @@ on:
       - '*'
   pull_request:
     paths: # Filter path modification
-      - 'myapp'
+      - 'myapp/**'
   schedule:
     - cron: '*/15 * * * *'
   issues:
@@ -24,4 +24,6 @@ on:
 
 Notes:
 
-https://docs.github.com/en/actions/reference/events-that-trigger-workflows#webhook-events)
+Scheduled workflows run from the default branch and may be delayed under load.
+The workflow must exist on the default branch for manual dispatch.
+https://docs.github.com/en/actions/reference/events-that-trigger-workflows

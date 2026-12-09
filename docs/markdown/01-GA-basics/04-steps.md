@@ -1,7 +1,7 @@
 <!-- .slide: class="with-code" -->
 # Steps
 
-* Steps are executed in order and if the previous job is executed with success
+* Steps run in order; by default, only if previous steps succeeded
 * Each step is executed on the same runner (VM)
 * Single-responsibility principle (SRP) recommended
 * Step can run :
@@ -17,7 +17,7 @@
           echo "Hello"
           echo "there"
       - name: cloning repo files into the vm 
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 ```
 
 Notes:

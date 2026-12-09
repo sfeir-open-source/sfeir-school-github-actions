@@ -2,7 +2,7 @@
 # Secrets 
 
 * Encrypted storage
-* Hidden from log
+* Masked in logs (best effort): never print secrets
 * 3 levels
   * repository
   * environment
@@ -31,6 +31,7 @@ no case-sensitive. <br/>
 ```yaml[]
 steps:
   - name: Hello world action
+    uses: octo-org/example-action@v1 # Placeholder: choose a trusted action
     with: # Set the secret as an input
       super_secret: ${{ secrets.SuperSecret }}
 ```
@@ -46,12 +47,11 @@ steps:
       SUPER_SECRET: ${{ secrets.SuperSecret }}
     run: |
       example-command "$SUPER_SECRET"
-      echo ${{ secrets.SuperSecret }}
 ```
 
 Notes: 
 
 Préco : utiliser un outil tiers pour stocker des secrets et les injecter par une action <br/>
-secret.github_token dispo sans variable d'environnement
-
+secrets.GITHUB_TOKEN is available automatically. Transformed secrets may not be masked.
+For cloud authentication, prefer short-lived credentials via OIDC when supported.
 

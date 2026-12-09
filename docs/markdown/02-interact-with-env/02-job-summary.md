@@ -11,7 +11,7 @@
 <br>
 <br>
 
-```yaml
+```bash
 echo "### Hello world! :rocket:" >> $GITHUB_STEP_SUMMARY
 ```
 

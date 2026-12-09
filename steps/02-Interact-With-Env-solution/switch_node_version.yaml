@@ -1,9 +1,9 @@
-name: interact with Github API
+name: Switch Node version
 on:
   pull_request:
 
 env:
-  NODE_VERSION: 20
+  NODE_VERSION: '22'
 jobs:
   run-npm-test:
     runs-on: ubuntu-latest

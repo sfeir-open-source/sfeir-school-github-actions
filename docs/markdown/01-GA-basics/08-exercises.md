@@ -10,6 +10,8 @@
 
 Notes:
 
+Trainer: keep the cause of the two-job failure out of the participant instructions. `needs` orders jobs but does not share their filesystem; the second runner has no installed dependencies.
+
 ##--##
 <!-- .slide: class="transition blue"-->
 

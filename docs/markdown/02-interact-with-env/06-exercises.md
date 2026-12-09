@@ -11,6 +11,9 @@
 
 Notes:
 
+Trainer: let participants find the built-in token and the required issues: write permission. The solution uses environment variables and jq to escape the JSON payload safely.
+On pull_request, GITHUB_SHA is normally the test merge commit, not the contributor's head commit. Use github.event.pull_request.head.sha via an environment variable when that distinction matters.
+
 
 ##--##
 <!-- .slide: class="transition blue"-->

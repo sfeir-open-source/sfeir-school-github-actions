@@ -2,9 +2,10 @@
 
 **Goal** : Create a workflow that will test the Node application.
 
-## ⚠️ Prerequisite
+## Prerequisites
 
-* create new github repository or use an existing one
+* Create your own repository from the [exercise template](https://github.com/sfeir-open-source/sfeir-school-github-actions-template), including `package.json`, `package-lock.json`, tests and `Dockerfile`.
+* Enable Actions in your repository. Use branches in this repository for the labs, not pull requests from a fork.
 
 ## Create a github workflow file
 
@@ -25,21 +26,21 @@ jobs:
 ## Create one job with `npm install`
 
 * Add the checkout action using the [marketplace](https://github.com/marketplace/actions/checkout)
-* Setup Node `lts/*` version with this [action](https://github.com/actions/setup-node)
+* Set up Node `lts/*` with this [action](https://github.com/actions/setup-node).
 * Run the command `npm install`
 
 ## Create another job with `npm test` with a dependency on the first job
 
 * Add the checkout action using the [marketplace](https://github.com/marketplace/actions/checkout)
-* Setup Node `lts/*` version with this [action](https://github.com/actions/setup-node)
-* Specify dependency `need` [keyword](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idneeds) 
+* Set up the same Node `lts/*` version.
+* Specify the `needs` [keyword](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idneeds)
 * Run the command `npm test`
 
-## Watch workflow fails
+## Watch the workflow fail
 
 * Trigger the workflow
 * It fails on `npm test`
-* Ask you why ?!
+* Ask yourself why.
 
 ## Let's fix it
 

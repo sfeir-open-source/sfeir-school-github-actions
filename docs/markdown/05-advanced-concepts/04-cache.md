@@ -29,17 +29,24 @@ Notes:
 * Cache directories, path, or pattern
 * Restore cache based on the key
   * partially restore key with restore-keys
-* Upload new cache in case of no exact match
+* Save a new cache on a miss after successful execution, when writes are allowed
 * Delete by UI or API
 
 <br/>
 <br/>
 
-* Limitations 
-  * 10 Go in a repository
-  * 7 days without access
+* Defaults (not universal hard limits)
+  * 10 GB per repository; paid expansion depends on account settings
+  * Eviction after 7 days without access by default; retention can be configured
 
 Notes:
+
+Storage/retention became configurable in November 2025.
+A cache may be missing: always install dependencies before testing.
+Never cache secrets; untrusted workflows may read accessible caches.
+Since June 2026, low-trust triggers have read-only default-branch cache access by default.
+The optional cache-mode setting controls access; do not override safe defaults just to make a lab save a cache.
+https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
 
 ##==##
 <!-- .slide: class="with-code"-->
@@ -49,8 +56,8 @@ Notes:
 ## Code
 
 ```yaml[]
-- name: Cache node modules
-  uses: actions/cache@v5
+- name: Cache npm downloads
+  uses: actions/cache@v6
   env:
     cache-name: cache-node-modules
   with:
