@@ -12,16 +12,15 @@ jobs:
             repository: 'sfeir-open-source/sfeir-school-github-actions-template'
 
         - name : setup node
-          id: node
           uses: actions/setup-node@v7
           with:
             node-version: 'lts/*'
         - uses: actions/cache@v6
           with:
             path: ./node_modules
-            key: ${{ runner.os }}-${{ runner.arch }}-node-${{ steps.node.outputs.node-version }}-${{ hashFiles('**/package-lock.json') }}
+            key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
             restore-keys: |
-              ${{ runner.os }}-${{ runner.arch }}-node-${{ steps.node.outputs.node-version }}-
+              ${{ runner.os }}-node-
         - name: run install
           shell: bash
           run: |
@@ -36,18 +35,16 @@ jobs:
           with:
             repository: 'sfeir-open-source/sfeir-school-github-actions-template'
 
+        - uses: actions/cache@v6
+          with:
+            path: ./node_modules
+            key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+            restore-keys: |
+              ${{ runner.os }}-node-
         - name : setup node
-          id: node
           uses: actions/setup-node@v7
           with:
             node-version: 'lts/*'
-        - uses: actions/cache@v6
-          id: cache
-          with:
-            path: ./node_modules
-            key: ${{ runner.os }}-${{ runner.arch }}-node-${{ steps.node.outputs.node-version }}-${{ hashFiles('**/package-lock.json') }}
-            restore-keys: |
-              ${{ runner.os }}-${{ runner.arch }}-node-${{ steps.node.outputs.node-version }}-
         - name: run test
           shell: bash
           run: |
