@@ -1,4 +1,4 @@
-name: Switch Node version with an environment variable
+name: interact with Github API
 on:
   pull_request:
   workflow_dispatch:
