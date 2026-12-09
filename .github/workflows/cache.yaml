@@ -48,9 +48,6 @@ jobs:
             key: ${{ runner.os }}-${{ runner.arch }}-node-${{ steps.node.outputs.node-version }}-${{ hashFiles('**/package-lock.json') }}
             restore-keys: |
               ${{ runner.os }}-${{ runner.arch }}-node-${{ steps.node.outputs.node-version }}-
-        - name: Install dependencies on cache miss
-          if: steps.cache.outputs.cache-hit != 'true'
-          run: npm install
         - name: run test
           shell: bash
           run: |
